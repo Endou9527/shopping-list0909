@@ -1,0 +1,46 @@
+.page-contents{
+  display: flex;
+}
+
+.product__content{
+  display: flex;
+}
+
+.right__product{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.products {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: calc(33.333% - 20px); /* 3列レイアウト用 */
+  box-sizing: border-box;      /* パディング含めてサイズ調整 */
+  transition: all 0.2s ease;   /* hoverやcheckedのアニメーションを滑らかに */
+}
+.right__product .products:hover{
+  opacity: 0.5;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.right__product input{
+  display: none;
+}
+
+/* チェックされている .products を色付きにする */
+.products:has(input:checked) {
+  background-color: #f0f8ff; /* 薄い水色 */
+  border: 2px solid #4a90e2;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+img{
+  width: 100%;
+}
+
+.product__content{
+  display: flex;
+}
