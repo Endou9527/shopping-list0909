@@ -17,7 +17,7 @@
 
           <td class="list-table__button">
             <a href="/detail/{{ $list->id }}" class="detail">詳細</a>
-            <form action="/detail/{{ $list->id }}/delete" method="POST" style="display:inline">
+            <form action="/detail/{{ $list->id }}/delete" method="POST" style="display:inline" onsubmit="return confirm('本当に削除しますか');">
               @csrf
               @method('DELETE')
               <button class="destroy">削除</button>

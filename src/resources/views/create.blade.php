@@ -14,8 +14,8 @@
       <h3 class="left__title-section">絞り込む</h3>
       <div class="left__search-section">
         <div class="search__title" >商品名</div>
-        <form class="search__form__keyword" action="/register/search">
-          <input type="text" name="keyword__input">
+        <form class="search__form__keyword" action="/register/search" method="get">
+          <input type="text" name="keyword__input" value="{{ $keyword ?? '' }}">
           <button class="keyword__submit">検索</button>
         </form>
       </div>

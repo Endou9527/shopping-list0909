@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('css')
-<link rel="stylesheet" href="{{ asset('css/create.css') }}">
+<link rel="stylesheet" href="{{ asset('css/select.css') }}">
 @endsection
 
 @section('content')
@@ -14,23 +14,24 @@
       <h3 class="left__title-section">絞り込む</h3>
       <div class="left__search-section">
         <div class="search__title" >商品名</div>
-        <form class="search__form__keyword" action="/register/search">
-          <input type="text" name="keyword__input">
+        <form class="search__form__keyword" action="{{ url('/detail/' . $shoppingList->id . '/search') }}" method="GET">
+          <input type="text" name="keyword__input" value="{{ $keyword ?? '' }}">
+
+          <div class="left__filter-section">
+            <div class="filter__title">絞りこみ</div>
+            {{-- 「すべて」 --}}
+            <div class="all">
+              <input type="checkbox" id="all" name="filter" value="all" {{ ($filter ?? 'all')=== 'all' ? 'checked' : '' }}>
+              <label for="all">すべて</label>
+            </div>
+            {{-- チェック済 --}}
+            <div class="checked">
+              <input type="checkbox" id="checked" name="filter" value="checked" {{ ($filter ?? '') === 'checked' ? 'checked' : '' }}>
+              <label for="checked">選択中</label>
+            </div>
+          </div>
           <button class="keyword__submit">検索</button>
         </form>
-      </div>
-      <div class="left__filter-section">
-        <div class="filter__title">絞りこみ</div>
-        {{-- 「すべて」 --}}
-        <div class="all">
-          <input type="checkbox" id="all" name="all">
-          <label for="all">すべて</label>
-        </div>
-        {{-- チェック済 --}}
-        <div class="checked">
-          <input type="checkbox" id="checked" name="checked">
-          <label for="checked">選択中</label>
-        </div>
       </div>
     </div>
     <div class="content-right">
@@ -56,8 +57,8 @@
           @endforeach
         </div>
         <button type="submit">更新</button>
+        <a href="/" class="right__back-button">戻る</a>
       </form>
-      <a href="/">戻る</a>
     </div>
   </div>
 @endsection

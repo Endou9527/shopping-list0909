@@ -1,46 +1,224 @@
-.page-contents{
-  display: flex;
+/* create.css */
+.page-title {
+  text-align: center;
+  margin-bottom: 20px;
 }
 
-.product__content{
-  display: flex;
+.page-title__logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #4a90e2;
 }
 
-.right__product{
+.page-contents {
   display: flex;
-  flex-wrap: wrap;
   gap: 20px;
 }
 
-.products {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: calc(33.333% - 20px); /* 3列レイアウト用 */
-  box-sizing: border-box;      /* パディング含めてサイズ調整 */
-  transition: all 0.2s ease;   /* hoverやcheckedのアニメーションを滑らかに */
-}
-.right__product .products:hover{
-  opacity: 0.5;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+/* 左サイド */
+.content-left {
+  width: 250px;
+  padding: 10px;
+  background-color: #f8f9fb;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
-.right__product input{
+.left__title-section {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.left__search-section,
+.left__filter-section {
+  margin-bottom: 20px;
+}
+
+.left__filter-section {
+  margin-top: 20px;
+}
+
+.search__title,
+.filter__title {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.search__form__keyword input {
+  width: calc(100% - 50px);
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.keyword__submit {
+  padding: 6px 12px;
+  background-color: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 4px;
+  transition: background-color 0.2s;
+}
+
+.keyword__submit:hover {
+  background-color: #357ABD;
+}
+
+.all, .checked {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+  margin-top: 6px;
+}
+
+/* 右コンテンツ */
+.content-right {
+  flex: 1;
+}
+
+.right__new-product {
+  margin-bottom: 20px;
+  text-align: right;
+}
+
+.right__new-product a {
+  background-color: #ff7f50;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.right__new-product a:hover {
+  background-color: #e36b40;
+}
+
+/* 商品リスト */
+.right__product {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.products {
+  width: 150px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  background-color: #fff;
+}
+
+.products:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.products input[type="checkbox"] {
   display: none;
 }
 
-/* チェックされている .products を色付きにする */
-.products:has(input:checked) {
-  background-color: #f0f8ff; /* 薄い水色 */
-  border: 2px solid #4a90e2;
-  border-radius: 10px;
-  padding: 10px;
-}
-
-img{
+.product__image img {
   width: 100%;
+  display: block;
+  border-bottom: 1px solid #ddd;
 }
 
-.product__content{
+.product__content {
+  padding: 8px;
+  text-align: center;
+}
+
+.product__content .name {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.product__content .price {
+  color: #888;
+  font-size: 14px;
+}
+
+/* チェック時の色 */
+.products:has(input:checked) {
+  background-color: #f0f8ff;
+  border: 2px solid #4a90e2;
+}
+
+/* 登録ボタン */
+form button[type="submit"] {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+form button[type="submit"]:hover {
+  background-color: #357ABD;
+}
+
+form a {
+  margin-left: 12px;
+  color: #4a90e2;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+form a:hover {
+  text-decoration: underline;
+}
+
+/* チェックボックスの横並び */
+.all,
+.checked {
   display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+/* チェックボックス自体 */
+.all input[type="checkbox"],
+.checked input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  cursor: pointer;
+}
+
+/* ラベル */
+.all label,
+.checked label {
+  font-size: 14px;
+  cursor: pointer;
+  color: #333;
+}
+
+/* 左カラム全体で少し余白を確保 */
+.content-left .left__filter-section {
+  padding-left: 10px;
+}
+
+/* 更新ボタンと戻るリンクを横並びにする */
+.right__product button[type="submit"],
+.right__product a {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 10px; /* ボタンとリンクの間のスペース */
+}
+
+.right__back-button{
+  margin-left: 12px;
+  color: #4a90e2;
+  text-decoration: none;
+  font-weight: bold;
 }

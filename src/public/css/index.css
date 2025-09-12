@@ -1,0 +1,116 @@
+/* ページ全体 */
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+/* 新規作成ボタン */
+.create {
+  margin: 20px;
+  text-align: right;
+}
+
+.create_button {
+  display: inline-block;
+  padding: 8px 15px;
+  background-color: #4a90e2;
+  color: #fff;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.create_button:hover {
+  background-color: #357ABD;
+}
+
+/* テーブル全体 */
+.view {
+  margin: 20px;
+  overflow-x: auto;
+}
+
+.list-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+.list-table tbody tr {
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.2s;
+}
+
+.list-table tbody tr:hover {
+  background-color: #f0f8ff;
+}
+
+/* 日付列 */
+.list-table__date {
+  padding: 12px 15px;
+  font-weight: bold;
+  width: 200px;
+}
+
+/* ボタン列 */
+.list-table__button {
+  padding: 12px 15px;
+  text-align: right;
+}
+
+.detail,
+.destroy {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-left: 5px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+  border: none;
+}
+
+.detail {
+  background-color: #4a90e2;
+  color: #fff;
+}
+
+.detail:hover {
+  background-color: #357ABD;
+}
+
+.destroy {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+.destroy:hover {
+  background-color: #c0392b;
+}
+
+/* レスポンシブ対応 */
+@media screen and (max-width: 600px) {
+  .list-table__date,
+  .list-table__button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px;
+  }
+
+  .list-table__button {
+    margin-top: 5px;
+  }
+
+  .detail,
+  .destroy {
+    margin: 5px 5px 0 0;
+  }
+}

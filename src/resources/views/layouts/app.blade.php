@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ShoppingList</title>
+  <title>@yield('title', 'ショッピングリスト')</title>
   <link rel="stylesheet" href="{{ asset('css/common.css') }}">
   @yield('css')
 </head>
 
 <body>
-  <header>
+  <header class="header">
     <div class="header-left">
-      <h1 class="header-left__logo">ShoppingList</h1>
+      <a href="/" class="header-left__logo">ShoppingList</a>
     </div>
   </header>
   <main>

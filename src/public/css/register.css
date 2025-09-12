@@ -1,0 +1,96 @@
+/* create-product.css */
+.page-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.page-title__logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #4a90e2;
+}
+
+.page-contents {
+  max-width: 500px;
+  margin: 0 auto;
+  background-color: #f8f9fb;
+  padding: 25px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.registerP .name-item,
+.registerP .image-item,
+.registerP .price-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.name-item__label,
+.image-item__label,
+.price-item__label {
+  width: 80px;
+  font-weight: bold;
+  color: #555;
+}
+
+.name-item__input input,
+.image-item__input input,
+.price-item__input input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.price-item__input input {
+  flex: 1;
+}
+
+.name-item__input input:focus,
+.image-item__input input:focus,
+.price-item__input input:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 5px rgba(74,144,226,0.3);
+}
+
+.store {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.store-button {
+  background-color: #4a90e2;
+  color: #fff;
+  padding: 10px 30px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.store-button:hover {
+  background-color: #357ABD;
+}
+
+/* バリデーションメッセージ用 */
+.name-balidation,
+.image-balidation,
+.price-balidation {
+  color: #e74c3c;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.price-item__input {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+

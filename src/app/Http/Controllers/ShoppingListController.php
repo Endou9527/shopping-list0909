@@ -20,9 +20,18 @@ class ShoppingListController extends Controller
         return view('create',compact('products'));
     }
     // （新規登録）商品検索
-    public function search()
+    public function search(Request $request)
     {
-        //
+        $keyword = $request->input('keyword__input'); // フォームのnameと一致
+
+        // 商品名で部分一致検索
+        $products = Product::query()
+            ->when($keyword, function ($query, $keyword) {
+                return $query->where('name', 'LIKE', "%{$keyword}%");
+            })
+            ->get();
+
+        return view('create', compact('products', 'keyword'));
     }
     // （新規登録）登録実行
     public function store(Request $request){
@@ -47,8 +56,30 @@ class ShoppingListController extends Controller
         return view('select', compact('shoppingList', 'products'));
     }
     // （詳細画面）商品検索
-    public function filter(){
-        // 
+    public function filter(Request $request,$shopping_id){
+        $shoppingList = ShoppingList::with('products')->findOrFail($shopping_id);
+
+        $keyword = $request->input('keyword__input');
+        $filter  = $request->input('filter'); // all or checked
+
+        // 基本は商品全件
+        $query = Product::query();
+
+        // 商品名キーワード検索
+        if (!empty($keyword)) {
+            $query->where('name', 'LIKE', "%{$keyword}%");
+        }
+
+        // フィルタ処理
+        if ($filter === 'checked') {
+            // 選択済みの商品だけ
+            $query->whereIn('id', $shoppingList->products->pluck('id'));
+        }
+        // all の場合は特に制限なし
+
+        $products = $query->get();
+
+        return view('select', compact('shoppingList', 'products', 'keyword', 'filter'));
     }
     // （詳細画面）更新実行
     public function update(Request $request, $shopping_id)
